@@ -2,7 +2,7 @@
 
 // LX200 Protocol Implementation for Stellarium Telescope Control
 
-// SIMULATION MODE - Set to 1 to test math, 0 for real motors
+// Simulation mode - Set to 1 to test the math, 0 for real motors
 #define SIMULATION_MODE 0
 
 int motor_id = 1;
@@ -121,7 +121,7 @@ String raToHMS(float ra_hrs) {
   return String(buffer);
 }
 
-// Convert Dec degrees to sDD:MM:SS format (LX200 style)
+// Convert Dec degrees to sDD:MM:SS format 
 String decToDMS(float dec_deg) {
   char sign = (dec_deg >= 0) ? '+' : '-';
   float abs_dec = fabs(dec_deg);
@@ -164,7 +164,7 @@ float parseDec(String decString) {
   return (sign == '+') ? result : -result;
 }
 
-// Handle LX200 commands from Stellarium
+// Handle the LX200 commands from Stellarium
 void handleLX200Command(String command) {
   if (command == ":GR#") {
     // Get RA
@@ -191,18 +191,18 @@ void handleLX200Command(String command) {
     Serial.print("1");  // Acknowledge
   }
   else if (command == ":MS#") {
-    // Slew to target (this is the actual GoTo trigger in LX200)
+    // Slew to target (this triggers the GoTo in LX200)
     AltAz(2026, 6, 14, 9, 23, current_RA_hrs, target_RA_hrs);
     GoTo(target_RA_hrs, target_dec_deg);
     Serial.print("0");  // 0 = slew started
   }
   else if (command == ":Mn#") {
-    // Move North (guide/paddle move)
-    Serial.print("0");  // Acknowledge
+    // Move North 
+    Serial.print("0");  // Acknowledge command
   }
   else if (command == ":Me#") {
     // Move East
-    Serial.print("0");  // Acknowledge
+    Serial.print("0");  // Acknowledge command
   }
   else if (command == ":Mw#") {
     // Move West
@@ -262,7 +262,7 @@ void GoTo(float target_RA_hrs, float target_dec_deg) {
     az_target = -az_target;
   }
   
-  // ===== RA MOVEMENT =====
+  // RA movement
   motor_id = 1;
   updateMotorPins();
   
@@ -319,7 +319,7 @@ void GoTo(float target_RA_hrs, float target_dec_deg) {
     }
   #endif
 
-  // ===== DEC MOVEMENT =====
+  //  Declination movement
   motor_id = 2;
   updateMotorPins();
   
@@ -363,7 +363,7 @@ void GoTo(float target_RA_hrs, float target_dec_deg) {
     }
   #endif
 
-  // ===== SIMULATION MODE: CALCULATE ACTUAL FINAL POSITION =====
+  // Simulation mode: calculating final position to match the desired position (checks if the code runs correctly)
   #if SIMULATION_MODE == 1
     
     float RA_movement_deg = (RA_steps / 160000.0) * 360.0;
